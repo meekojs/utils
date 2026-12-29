@@ -68,10 +68,12 @@ class FakeEncoder extends EventTarget {
 
 class FakeVideoFrame implements FakeFrame {
 	closed = false
-	constructor(
-		readonly source: unknown,
-		readonly init: { duration: number; timestamp: number },
-	) {
+	readonly init: { duration: number; timestamp: number }
+	readonly source: unknown
+
+	constructor(source: unknown, init: { duration: number; timestamp: number }) {
+		this.source = source
+		this.init = init
 		seen.frames.push(this)
 	}
 
