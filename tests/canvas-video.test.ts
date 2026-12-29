@@ -27,8 +27,11 @@ class FakeEncoder extends EventTarget {
 	encodeQueueSize = 0
 	state = 'unconfigured'
 	private count = 0
-	constructor(private readonly callbacks: { error: (error: Error) => void; output: (chunk: unknown, metadata?: unknown) => void }) {
+	private readonly callbacks: { error: (error: Error) => void; output: (chunk: unknown, metadata?: unknown) => void }
+
+	constructor(callbacks: { error: (error: Error) => void; output: (chunk: unknown, metadata?: unknown) => void }) {
 		super()
+		this.callbacks = callbacks
 		seen.encoders.push(this)
 	}
 
