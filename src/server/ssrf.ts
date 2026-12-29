@@ -2,9 +2,6 @@ import { isPublicAddress } from '@meekojs/meeko/server'
 import { lookup as dnsLookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
 
-// La clasificación de direcciones es la del núcleo, la misma que aplica `safeFetch`: una sola lista de rangos.
-export { isPublicAddress }
-
 /** Protocolos que {@link publicUrlProblem} acepta si no se indican otros. */
 export const DEFAULT_PUBLIC_URL_PROTOCOLS: readonly string[] = ['https:']
 
@@ -27,13 +24,13 @@ async function resolveAll(host: string): Promise<readonly string[]> {
 /**
  * Devuelve el motivo para no llamar a una URL que dio un tercero, o `null` si es segura de llamar.
  * Exige un protocolo permitido (por defecto sólo HTTPS), ninguna credencial en la URL y que **todas**
- * las IP a las que resuelve el host sean públicas ({@link isPublicAddress}). Si el host es una IP
+ * las IP a las que resuelve el host sean públicas (`isPublicAddress` de `@meekojs/meeko/server`). Si el host es una IP
  * literal, no resuelve nada.
  *
  * Resolver antes de conectar deja una ventana de carrera (DNS rebinding): para cerrarla, quien
  * llama debe conectar a la IP ya comprobada o repetir la comprobación en cada redirección.
  *
- * @since 1.18.0
+
  * @example
  * const problem = await publicUrlProblem(body.callbackUrl)
  * if (problem) throw new ApiError('INVALID_CALLBACK', 422, problem)

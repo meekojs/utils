@@ -1,0 +1,58 @@
+name: Verificación
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # `publish.yml` lo ejecuta entero antes de publicar.
+  workflow_call:
+
+# Con `github.workflow`, que en una llamada es el nombre de quien llama, un ensayo de publicación desde `main` no
+# cancela la verificación de `main`.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_OPTIONS: --max-old-space-size=8192
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verificar (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run check
+      - run: bun run lint
+      - run: bun run format:check
+      - run: bun run test:unit
+
+  # El único check que hay que exigir en `main`: resume los demás.
+  test:
+    name: test
+    if: always()
+    needs: [verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Resumir el resultado
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 
-import { fromCents, monthRange, shiftMonth, splitAmount, toCents } from '../src/helpers/money'
+import { fromCents, monthRange, shiftMonth, splitAmount, toCents } from '../src/money.ts'
 
 describe('toCents', () => {
 	for (const [value, expected] of [

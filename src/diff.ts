@@ -113,11 +113,11 @@ export function textDiff(before: string, after: string, options: TextDiffOptions
 		const last = blocks.at(-1)
 		// Blocks whose context overlaps or touches are one block, as in git.
 		if (last && start <= last.end) last.end = index + context + 1
-		else blocks.push({ start, end: index + context + 1 })
+		else blocks.push({ end: index + context + 1, start })
 	})
 
 	let diff = ''
-	for (const { start, end } of blocks) {
+	for (const { end, start } of blocks) {
 		const block = ops.slice(start, Math.min(end, ops.length))
 		const oldCount = block.filter(([kind]) => kind !== '+').length
 		const newCount = block.filter(([kind]) => kind !== '-').length

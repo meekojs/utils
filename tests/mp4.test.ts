@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 
-import { MP4_MAX_BYTES, mp4Blob, type Mp4Sample } from '../src/helpers/mp4'
+import { MP4_MAX_BYTES, mp4Blob, type Mp4Sample } from '../src/browser/mp4.ts'
 
 interface Box {
 	body: Uint8Array
@@ -56,11 +56,11 @@ function sample(size: number, fill: number, key: boolean, duration = 1500): Mp4S
 const samples = [sample(5, 1, true), sample(3, 2, false), sample(4, 3, true)]
 const track = { avcC: AVCC, height: 1920, samples, timescale: 90_000, width: 1080 }
 
-async function write(options = track): Promise<{ bytes: Uint8Array; boxes: Box[] }> {
+async function write(options = track): Promise<{ boxes: Box[]; bytes: Uint8Array }> {
 	const blob = mp4Blob(options)
 	assert.equal(blob.type, 'video/mp4')
 	const bytes = new Uint8Array(await blob.arrayBuffer())
-	return { bytes, boxes: readBoxes(bytes) }
+	return { boxes: readBoxes(bytes), bytes }
 }
 
 describe('mp4Blob', () => {
@@ -107,7 +107,7 @@ describe('mp4Blob', () => {
 	})
 
 	test('copies the decoder configuration (avcC) into the sample description', async () => {
-		const { bytes, boxes } = await write()
+		const { boxes, bytes } = await write()
 		const stsd = find(boxes, 'moov/trak/mdia/minf/stbl/stsd')
 		const text = String.fromCharCode(...bytes.subarray(stsd.start, stsd.end))
 		assert.ok(text.includes('avc1'))

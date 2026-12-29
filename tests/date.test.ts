@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 
-import { formatDay, todayIn } from '../src/helpers/date'
+import { formatDay, todayIn } from '../src/date.ts'
 
 describe('formatDay', () => {
 	test('ignores a timeZone passed in the options', () => {

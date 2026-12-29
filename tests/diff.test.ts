@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 
-import { TEXT_DIFF_MAX_CELLS, textDiff } from '../src/helpers/diff'
+import { TEXT_DIFF_MAX_CELLS, textDiff } from '../src/diff.ts'
 
 const NO_NEWLINE = '\\ No newline at end of file'
 
@@ -95,7 +95,7 @@ describe('textDiff', () => {
 		for (let round = 0; round < 200; round++) {
 			const make = () => Array.from({ length: Math.floor(next() * 12) }, word).join(next() < 0.5 ? '\n' : '\r\n') + (next() < 0.5 ? '\n' : '')
 			const [before, after, context] = [make(), make(), Math.floor(next() * 4)]
-			assert.equal(applyDiff(before, textDiff(before, after, { context })), after, JSON.stringify({ before, after, context }))
+			assert.equal(applyDiff(before, textDiff(before, after, { context })), after, JSON.stringify({ after, before, context }))
 		}
 	})
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, describe, mock, test } from 'node:test'
 
-import { imageShrinkToJpeg } from '../src/helpers/image'
+import { imageShrinkToJpeg } from '../src/browser/image.ts'
 
 const photo = new File(['pixels'], 'photo.png', { type: 'image/png' })
 

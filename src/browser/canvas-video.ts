@@ -1,4 +1,4 @@
-import { MP4_MAX_BYTES, mp4Blob, type Mp4Sample } from './mp4'
+import { MP4_MAX_BYTES, mp4Blob, type Mp4Sample } from './mp4.ts'
 
 /** Opciones de {@link recordCanvas}. */
 export interface CanvasVideoOptions {
@@ -67,7 +67,7 @@ function durationOf(frame: number, fps: number): number {
 }
 
 /** La primera configuración H.264 que el navegador puede codificar, o `null`. */
-async function supportedConfig(options: CanvasVideoOptions): Promise<VideoEncoderConfig | null> {
+async function supportedConfig(options: CanvasVideoOptions): Promise<null | VideoEncoderConfig> {
 	const { bitrate, canvas, fps } = options
 	const level = h264Level(canvas.width, canvas.height, fps)
 	if (level === undefined) return null

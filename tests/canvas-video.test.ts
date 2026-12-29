@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { afterEach, beforeEach, describe, test } from 'node:test'
 import { setImmediate as nextTask } from 'node:timers/promises'
 
-import { CANVAS_VIDEO_MAX_QUEUE, type CanvasVideoOptions, recordCanvas } from '../src/helpers/canvas-video'
+import { CANVAS_VIDEO_MAX_QUEUE, type CanvasVideoOptions, recordCanvas } from '../src/browser/canvas-video.ts'
 
 const AVCC = Uint8Array.of(1, 0x42, 0, 0x1f, 0xff, 0xe1, 0, 1, 0x67, 1, 0, 1, 0x68)
 
@@ -185,7 +185,7 @@ describe('recordCanvas', () => {
 
 	test('stops, closes everything and rejects with the reason when the signal aborts', async () => {
 		const controller = new AbortController()
-		const { options, painted } = setup({ paint: (frame) => (painted.push(frame), frame === 4 && controller.abort(new Error('Stop'))), signal: controller.signal, frames: 100 })
+		const { options, painted } = setup({ frames: 100, paint: (frame) => (painted.push(frame), frame === 4 && controller.abort(new Error('Stop'))), signal: controller.signal })
 		await assert.rejects(recordCanvas(options), /Stop/)
 		assert.ok(painted.length < 100)
 		assert.ok(seen.frames.every((frame) => frame.closed))

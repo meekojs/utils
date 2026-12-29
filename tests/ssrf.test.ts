@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 
-import { isPublicAddress, publicUrlProblem } from '../src/server/ssrf'
+import { publicUrlProblem } from '../src/server/ssrf.ts'
 
-describe('isPublicAddress', () => {
+describe('publicUrlProblem, by the address the host resolves to', () => {
 	const cases: readonly (readonly [string, boolean])[] = [
 		// públicas
 		['93.184.216.34', true],
@@ -63,8 +63,9 @@ describe('isPublicAddress', () => {
 	]
 
 	for (const [ip, expected] of cases) {
-		test(`${ip || '(vacío)'} -> ${expected}`, () => {
-			assert.equal(isPublicAddress(ip), expected)
+		test(`${ip || '(vacío)'} is ${expected ? 'accepted' : 'rejected'}`, async () => {
+			const problem = await publicUrlProblem('https://example.com', { lookup: async () => [ip] })
+			assert.equal(problem === null, expected)
 		})
 	}
 })

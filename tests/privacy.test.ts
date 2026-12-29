@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 
-import { magnitudeBucket, redactPersonalData } from '../src/helpers/privacy'
+import { magnitudeBucket, redactPersonalData } from '../src/privacy.ts'
 
 describe('redactPersonalData', () => {
 	for (const [name, input, expected] of [

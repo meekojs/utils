@@ -47,7 +47,7 @@ function drawImage(canvas: HTMLCanvasElement, bitmap: ImageBitmap, side: number)
  * ```
  */
 export async function imageShrinkToJpeg(file: File, maxSide: number, maxChars: number): Promise<ShrunkImage> {
-	for (const [name, value] of Object.entries({ maxSide, maxChars })) {
+	for (const [name, value] of Object.entries({ maxChars, maxSide })) {
 		if (!Number.isSafeInteger(value) || value < 1) throw new RangeError(`Invalid ${name} ${value}: expected a positive integer.`)
 	}
 	const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch((cause: unknown) => {
