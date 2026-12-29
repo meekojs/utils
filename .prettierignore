@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.dist-building/
+.meeko/
+.claude/
+.codex/
+.worktrees/
+.serena/
+*.generated.ts
+*.d.meeko.ts

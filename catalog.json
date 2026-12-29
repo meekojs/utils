@@ -1,0 +1,31 @@
+{
+	"version": "1.0.0",
+	"pieces": [
+		{ "id": "escapeHtml", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Escapa un texto para un HTML escrito a mano, como un correo." },
+		{ "id": "removeAccents", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Quita las tildes de un texto, para buscar o comparar. Sustituye a `normalize('NFD').replace(…)`." },
+		{ "id": "toSlug", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Convierte un texto en el segmento de una URL, con longitud máxima y valor por defecto." },
+		{ "id": "formatDay", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Formatea un día `YYYY-MM-DD` sin que la zona horaria lo desplace." },
+		{ "id": "todayIn", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "El día de hoy en una zona horaria, como `YYYY-MM-DD`." },
+		{ "id": "toCents", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Pasa un importe a céntimos enteros sin el error de la coma flotante." },
+		{ "id": "fromCents", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Pasa céntimos enteros a un importe decimal." },
+		{ "id": "splitAmount", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Reparte un importe por pesos sin perder ni sobrar céntimos." },
+		{ "id": "shiftMonth", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Suma o resta meses a un mes `YYYY-MM`." },
+		{ "id": "monthRange", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Primer y último día de un mes `YYYY-MM`." },
+		{ "id": "mailtoLink", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Enlace `mailto:` con asunto, cuerpo y copia bien codificados." },
+		{ "id": "redactPersonalData", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Quita correos, teléfonos, claves y tokens de un texto libre antes de guardarlo o enviarlo a una IA." },
+		{ "id": "REDACTED", "kind": "constant", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Texto con el que `redactPersonalData` sustituye cada dato." },
+		{ "id": "magnitudeBucket", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Tramo de un número (`10k-100k`), para medir sin guardar el valor exacto." },
+		{ "id": "textDiff", "kind": "function", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Diff unificado de dos textos." },
+		{ "id": "TEXT_DIFF_MAX_CELLS", "kind": "constant", "from": "@meekojs/utils", "since": "1.0.0", "summary": "Tamaño a partir del cual `textDiff` deja de buscar el diff mínimo." },
+		{ "id": "usePolling", "kind": "composable", "from": "@meekojs/utils/composables", "since": "1.0.0", "summary": "Repite una tarea cada cierto tiempo, con pausa en la pestaña oculta y sin solaparse. Sustituye a `setInterval` para volver a pedir datos." },
+		{ "id": "useDebounced", "kind": "composable", "from": "@meekojs/utils/composables", "since": "1.0.0", "summary": "Señal que sigue a otra cuando deja de cambiar, para buscar mientras se escribe." },
+		{ "id": "useCountdown", "kind": "composable", "from": "@meekojs/utils/composables", "since": "1.0.0", "summary": "Cuenta atrás en segundos con inicio, pausa y aviso al terminar." },
+		{ "id": "imageShrinkToJpeg", "kind": "function", "from": "@meekojs/utils/browser", "since": "1.0.0", "summary": "Reduce una foto a JPEG en el navegador, hasta que cabe en un tamaño, antes de subirla." },
+		{ "id": "recordCanvas", "kind": "function", "from": "@meekojs/utils/browser", "since": "1.0.0", "summary": "Guarda un lienzo animado como vídeo MP4." },
+		{ "id": "CANVAS_VIDEO_MAX_QUEUE", "kind": "constant", "from": "@meekojs/utils/browser", "since": "1.0.0", "summary": "Fotogramas en cola a partir de los que `recordCanvas` espera." },
+		{ "id": "mp4Blob", "kind": "function", "from": "@meekojs/utils/browser", "since": "1.0.0", "summary": "Escribe un MP4 con muestras H.264 ya codificadas." },
+		{ "id": "MP4_MAX_BYTES", "kind": "constant", "from": "@meekojs/utils/browser", "since": "1.0.0", "summary": "Tamaño máximo de los datos de `mp4Blob`." },
+		{ "id": "publicUrlProblem", "kind": "function", "from": "@meekojs/utils/server", "since": "1.0.0", "summary": "Dice por qué no llamar a una URL que dio un tercero (SSRF). Para pedirla, `safeFetch` del núcleo." },
+		{ "id": "DEFAULT_PUBLIC_URL_PROTOCOLS", "kind": "constant", "from": "@meekojs/utils/server", "since": "1.0.0", "summary": "Protocolos que acepta `publicUrlProblem`: solo HTTPS." }
+	]
+}

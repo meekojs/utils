@@ -1,0 +1,84 @@
+{
+	"name": "@meekojs/utils",
+	"version": "1.0.0",
+	"description": "Shared utilities and composables for Meeko applications.",
+	"keywords": [
+		"meeko",
+		"utilities",
+		"composables"
+	],
+	"homepage": "https://github.com/meekojs/utils#readme",
+	"bugs": {
+		"url": "https://github.com/meekojs/meeko/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/meekojs/utils.git"
+	},
+	"license": "MIT",
+	"sideEffects": false,
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./browser": {
+			"types": "./dist/browser/index.d.ts",
+			"default": "./dist/browser/index.js"
+		},
+		"./composables": {
+			"types": "./dist/composables/index.d.ts",
+			"default": "./dist/composables/index.js"
+		},
+		"./server": {
+			"types": "./dist/server/index.d.ts",
+			"default": "./dist/server/index.js"
+		},
+		"./catalog.json": "./catalog.json"
+	},
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist/",
+		"catalog.json",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"check": "tsc --noEmit -p tsconfig.json",
+		"format": "prettier . --write",
+		"format:check": "prettier . --check",
+		"lint": "eslint .",
+		"prepack": "bun run build",
+		"test": "bun run build && bun run test:unit",
+		"test:unit": "bun test --parallel --timeout 120000"
+	},
+	"devDependencies": {
+		"@meekojs/eslint-plugin": "^2.0.4",
+		"@meekojs/meeko": "^2.15.1",
+		"@meekojs/prettier-plugin": "^1.19.0",
+		"@types/node": "^24.19.2",
+		"@typescript/typescript6": "6.0.2",
+		"eslint": "10.15.0",
+		"globals": "17.14.0",
+		"jiti": "2.7.0",
+		"prettier": "^3.10.1",
+		"prettier-plugin-css-order": "2.2.0",
+		"prettier-plugin-packagejson": "3.1.0",
+		"typescript": "7.0.2",
+		"vite": "8.3.8"
+	},
+	"peerDependencies": {
+		"@meekojs/meeko": ">=2.12 <3"
+	},
+	"packageManager": "bun@1.5.0",
+	"engines": {
+		"node": ">=24"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	}
+}
