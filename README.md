@@ -40,4 +40,4 @@ resend.start()
 
 Lo que ya trae la plataforma o el núcleo no se repite: `Map.groupBy` y `structuredClone` son de JavaScript; `useStorage`, `useRelativeTime`, `formatRelativeTime`, `isPublicAddress` y `safeFetch`, de `@meekojs/meeko`.
 
-Las incidencias viven en [meekojs/meeko](https://github.com/meekojs/meeko/issues).
+Las incidencias de este paquete viven [aquí](https://github.com/meekojs/utils/issues) y las del núcleo, en [meekojs/meeko](https://github.com/meekojs/meeko/issues); todas se planifican en el tablero «MeekoJS» con el skill `meeko-feedback`.
